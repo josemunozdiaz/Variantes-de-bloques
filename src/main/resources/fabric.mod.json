@@ -6,7 +6,7 @@
 	"description": "Puertas, trampillas, vallas, portones, muros, escaleras y losas para el hielo compacto, la nieve y el pilar de calcita.",
 	"authors": ["josé"],
 	"license": "MIT",
-	"icon": "assets/variantes/icon.png",
+	"icon": "assets/variantes/textures/item/packed_ice_door.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": ["dev.variantes.Variantes"],
