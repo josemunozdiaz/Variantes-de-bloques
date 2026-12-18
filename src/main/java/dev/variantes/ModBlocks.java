@@ -1,6 +1,5 @@
 package dev.variantes;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -11,13 +10,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -39,11 +36,6 @@ public final class ModBlocks {
 			Block door, Block trapdoor, Block fence, Block fenceGate, Block wall, Block stairs, Block slab) {
 		public List<Block> all() {
 			return List.of(door, trapdoor, fence, fenceGate, wall, stairs, slab);
-		}
-
-		public BlockFamily blockFamily() {
-			return new BlockFamily.Builder(base).door(door).trapdoor(trapdoor).fence(fence).fenceGate(fenceGate)
-					.wall(wall).stairs(stairs).slab(slab).getFamily();
 		}
 	}
 
@@ -70,7 +62,7 @@ public final class ModBlocks {
 				SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
 		return new Family(prefix, base, texture,
 				reg(prefix + "_door", p -> new DoorBlock(set, p), Properties.ofFullCopy(base).noOcclusion().pushReaction(PushReaction.POPPED)),
-				reg(prefix + "_trapdoor", p -> new TrapDoorBlock(set, p), Properties.ofFullCopy(base).noOcclusion()),
+				reg(prefix + "_trapdoor", p -> new TrapDoorBlock(set, p), Properties.ofFullCopy(base).noOcclusion().isValidSpawn(Blocks::never)),
 				reg(prefix + "_fence", FenceBlock::new, Properties.ofFullCopy(base)),
 				reg(prefix + "_fence_gate", p -> new FenceGateBlock(wood, p), Properties.ofFullCopy(base)),
 				reg(prefix + "_wall", WallBlock::new, Properties.ofFullCopy(base)),
@@ -91,12 +83,10 @@ public final class ModBlocks {
 	}
 
 	public static void init() {
-		List<Block> all = new ArrayList<>();
-		FAMILIES.forEach(f -> all.addAll(f.all()));
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.variantes.main"))
 				.icon(() -> new ItemStack(PACKED_ICE.door()))
-				.displayItems((params, out) -> all.forEach(out::accept))
+				.displayItems((params, out) -> FAMILIES.forEach(f -> f.all().forEach(out::accept)))
 				.build());
 	}
 }

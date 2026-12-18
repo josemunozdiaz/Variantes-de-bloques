@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -17,9 +18,9 @@ public class VariantesRecipeProvider extends FabricRecipeProvider {
 	}
 
 	@Override
-	protected net.minecraft.data.recipes.RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
+	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
 			BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-		return new net.minecraft.data.recipes.RecipeProvider(recipes, advancements) {
+		return new RecipeProvider(recipes, advancements) {
 			@Override
 			public void buildRecipes() {
 				for (ModBlocks.Family f : ModBlocks.FAMILIES) {
@@ -31,9 +32,9 @@ public class VariantesRecipeProvider extends FabricRecipeProvider {
 					trapdoorBuilder(f.trapdoor(), in).unlockedBy(name, has).save(output);
 					fenceBuilder(f.fence(), in).unlockedBy(name, has).save(output);
 					fenceGateBuilder(f.fenceGate(), in).unlockedBy(name, has).save(output);
-					wall(RecipeCategory.DECORATIONS, f.wall(), base);
 					stairBuilder(f.stairs(), in).unlockedBy(name, has).save(output);
-					slab(RecipeCategory.BUILDING_BLOCKS, f.slab(), base);
+					// muro y losa de nieve solo en cortapiedras: en mesa chocan con trampilla (###/###) y capas de nieve (###)
+					if (f != ModBlocks.SNOW) slab(RecipeCategory.BUILDING_BLOCKS, f.slab(), base);
 					stonecutterResultFromBase(RecipeCategory.DECORATIONS, f.wall(), base);
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, f.stairs(), base);
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, f.slab(), base, 2);

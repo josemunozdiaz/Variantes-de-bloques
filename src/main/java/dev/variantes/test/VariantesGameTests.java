@@ -24,7 +24,7 @@ public class VariantesGameTests {
 				helper.setBlock(pos, block);
 			}
 			helper.getLevel().destroyBlock(helper.absolutePos(pos), true);
-			helper.assertItemEntityPresent(block.asItem(), pos, 2.0);
+			helper.assertItemEntityCountIs(block.asItem(), pos, 2.0, 1);
 		}
 		helper.succeed();
 	}

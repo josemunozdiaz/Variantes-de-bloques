@@ -1,6 +1,7 @@
 package dev.variantes.datagen;
 
 import dev.variantes.ModBlocks;
+import dev.variantes.Variantes;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -25,7 +26,7 @@ public class ModelProvider extends FabricModelProvider {
 			var bottom = ModelTemplates.SLAB_BOTTOM.create(f.slab(), cube, g.modelOutput);
 			var top = ModelTemplates.SLAB_TOP.create(f.slab(), cube, g.modelOutput);
 			var full = ModelTemplates.CUBE_ALL.create(
-					Identifier.fromNamespaceAndPath("variantes", "block/" + f.prefix() + "_slab_double"), cube, g.modelOutput);
+					Identifier.fromNamespaceAndPath(Variantes.MOD_ID, "block/" + f.prefix() + "_slab_double"), cube, g.modelOutput);
 			g.blockStateOutput.accept(BlockModelGenerators.createSlab(f.slab(),
 					BlockModelGenerators.plainVariant(bottom), BlockModelGenerators.plainVariant(top),
 					BlockModelGenerators.plainVariant(full)));
