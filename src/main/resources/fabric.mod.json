@@ -9,7 +9,9 @@
 	"icon": "assets/variantes/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.variantes.Variantes"]
+		"main": ["dev.variantes.Variantes"],
+		"fabric-datagen": ["dev.variantes.datagen.VariantesDataGenerator"],
+		"fabric-gametest": ["dev.variantes.test.VariantesGameTests"]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

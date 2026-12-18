@@ -96,7 +96,7 @@
 
 ### Task 4: Verificación (verificador) y revisión (revisor), en paralelo
 
-- [ ] `./gradlew runDatagen build gameTest`: todo verde, 0 tests fallidos.
+- [ ] `./gradlew runDatagen build runGameTest`: todo verde, 0 tests fallidos. (Con Loom 1.19.7 la tarea se llama `runGameTest`, no `gameTest`.)
 - [ ] `git status` limpio después de `runDatagen` (el generado está commiteado y es estable).
 - [ ] Servidor dedicado: `./gradlew runServer` arranca hasta "Done" sin errores del mod (aceptar EULA en `run/eula.txt` solo para el run local).
 - [ ] Revisor: requesting-code-review + ponytail-review del diff completo.

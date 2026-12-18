@@ -7,5 +7,6 @@ public class Variantes implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModBlocks.init();
 	}
 }

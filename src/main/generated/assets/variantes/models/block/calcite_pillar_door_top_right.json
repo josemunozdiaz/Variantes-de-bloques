@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "variantes:block/calcite_pillar_door_bottom",
+    "top": "variantes:block/calcite_pillar_door_top"
+  }
+}

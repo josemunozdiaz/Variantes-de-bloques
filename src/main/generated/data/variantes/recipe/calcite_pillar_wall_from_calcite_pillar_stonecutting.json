@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:calcite_pillar",
+  "result": {
+    "id": "variantes:calcite_pillar_wall"
+  }
+}

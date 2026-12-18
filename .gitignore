@@ -42,3 +42,4 @@ replay_*.log
 # shortcut: graphify output is local-only, regenerate with graphify update .
 graphify-out/
 .claude-flow/
+.swarm/

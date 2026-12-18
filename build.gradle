@@ -22,6 +22,16 @@ loom {
 	}
 }
 
+fabricApi {
+	configureDataGeneration {
+		client = true
+	}
+	configureTests {
+		eula = true
+		modId = "variantes"
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

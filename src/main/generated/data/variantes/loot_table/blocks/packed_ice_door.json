@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "variantes:packed_ice_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "variantes:packed_ice_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

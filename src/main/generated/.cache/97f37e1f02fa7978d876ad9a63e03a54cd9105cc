@@ -1,0 +1,8 @@
+// 26.4	-999999999-01-01T00:00:00	Variantes de bloques/Tags for minecraft:item
+c084ca39f6ffe3788f1488a9a938e2a371e4273a data/minecraft/tags/item/doors.json
+83a13fa4b4c1b50f596e248c8a2f0709566708de data/minecraft/tags/item/fence_gates.json
+e79d34742f661ddd95906cdc3c75648803008e99 data/minecraft/tags/item/fences.json
+ec1a03dbecb3117af21842d3929cda610ccd3cb8 data/minecraft/tags/item/slabs.json
+118251a4b128e92ee3467f8cc48c900daac67f5b data/minecraft/tags/item/stairs.json
+7556d615bfd34adacdb927cd51370233274b81a1 data/minecraft/tags/item/trapdoors.json
+63b17ff4b86842941cf25235a7011d773f801497 data/minecraft/tags/item/walls.json

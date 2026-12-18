@@ -1,0 +1,11 @@
+{
+  "values": [
+    "variantes:snow_door",
+    "variantes:snow_trapdoor",
+    "variantes:snow_fence",
+    "variantes:snow_fence_gate",
+    "variantes:snow_wall",
+    "variantes:snow_stairs",
+    "variantes:snow_slab"
+  ]
+}
