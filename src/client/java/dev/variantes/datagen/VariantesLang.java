@@ -1,54 +1,56 @@
 package dev.variantes.datagen;
 
+import dev.variantes.ModBlocks;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.Block;
 
-/** Traducciones de los 21 bloques de variantes y de la pestaña creativa. */
 public final class VariantesLang {
-    private VariantesLang() {
-    }
+	private VariantesLang() {}
 
-    private static final String[] PREFIXES = {"packed_ice", "snow", "calcite_pillar"};
-    private static final String[] SUFFIXES = {"_door", "_trapdoor", "_fence", "_fence_gate", "_wall", "_stairs", "_slab"};
+	// Mismo orden que Family.all(). Una familia sin entrada en MATERIALS hace fallar runDatagen (NPE), a propósito.
+	private static final String[] EN = {"Door", "Trapdoor", "Fence", "Fence Gate", "Wall", "Stairs", "Slab"};
+	private static final String[] ES = {"Puerta", "Trampilla", "Valla", "Portón", "Muro", "Escaleras", "Losa"};
+	private static final Map<ModBlocks.Family, List<String>> MATERIALS = Map.of(
+			ModBlocks.PACKED_ICE, List.of("Packed Ice", "de hielo compacto"),
+			ModBlocks.SNOW, List.of("Snow", "de nieve"),
+			ModBlocks.CALCITE_PILLAR, List.of("Calcite Pillar", "de pilar de calcita"));
 
-    private static final String[] EN_PREFIXES = {"Packed Ice", "Snow", "Calcite Pillar"};
-    private static final String[] EN_NAMES = {"Door", "Trapdoor", "Fence", "Fence Gate", "Wall", "Stairs", "Slab"};
+	private static void blocks(FabricLanguageProvider.TranslationBuilder b, boolean es) {
+		for (ModBlocks.Family f : ModBlocks.FAMILIES) {
+			List<String> material = MATERIALS.get(f);
+			List<Block> all = f.all();
+			for (int i = 0; i < all.size(); i++) {
+				b.add(all.get(i), es ? ES[i] + " " + material.get(1) : material.get(0) + " " + EN[i]);
+			}
+		}
+	}
 
-    private static final String[] ES_PREFIXES = {"de hielo compacto", "de nieve", "de pilar de calcita"};
-    private static final String[] ES_NAMES = {"Puerta", "Trampilla", "Valla", "Portón", "Muro", "Escaleras", "Losa"};
+	public static class EnUs extends FabricLanguageProvider {
+		public EnUs(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, registries);
+		}
 
-    public static class EnUs extends FabricLanguageProvider {
-        public EnUs(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
+		@Override
+		public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder b) {
+			blocks(b, false);
+			b.add("itemGroup.variantes.main", "Block Variants");
+		}
+	}
 
-        @Override
-        public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder b) {
-            for (int p = 0; p < PREFIXES.length; p++) {
-                for (int s = 0; s < SUFFIXES.length; s++) {
-                    b.add("block.variantes." + PREFIXES[p] + SUFFIXES[s], EN_PREFIXES[p] + " " + EN_NAMES[s]);
-                }
-            }
-            b.add("itemGroup.variantes.main", "Block Variants");
-        }
-    }
+	public static class EsCl extends FabricLanguageProvider {
+		public EsCl(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, "es_cl", registries);
+		}
 
-    public static class EsCl extends FabricLanguageProvider {
-        public EsCl(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, "es_cl", registries);
-        }
-
-        @Override
-        public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder b) {
-            for (int p = 0; p < PREFIXES.length; p++) {
-                for (int s = 0; s < SUFFIXES.length; s++) {
-                    b.add("block.variantes." + PREFIXES[p] + SUFFIXES[s], ES_NAMES[s] + " " + ES_PREFIXES[p]);
-                }
-            }
-            b.add("itemGroup.variantes.main", "Variantes de bloques");
-        }
-    }
+		@Override
+		public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder b) {
+			blocks(b, true);
+			b.add("itemGroup.variantes.main", "Variantes de bloques");
+		}
+	}
 }
