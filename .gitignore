@@ -43,3 +43,6 @@ replay_*.log
 graphify-out/
 .claude-flow/
 .swarm/
+
+# copias de archivos vanilla de Mojang: solo referencia local
+docs/research/vanilla-ejemplos/
