@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "variantes",
+	"version": "${version}",
+	"name": "Variantes de bloques",
+	"description": "Puertas, trampillas, vallas, portones, muros, escaleras y losas para los bloques nuevos de 26.4.",
+	"authors": ["josé"],
+	"license": "CC0-1.0",
+	"icon": "assets/variantes/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.variantes.Variantes"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
