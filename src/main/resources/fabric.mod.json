@@ -5,7 +5,7 @@
 	"name": "Variantes de bloques",
 	"description": "Puertas, trampillas, vallas, portones, muros, escaleras y losas para el hielo compacto, la nieve y el pilar de calcita.",
 	"authors": ["josé"],
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/variantes/icon.png",
 	"environment": "*",
 	"entrypoints": {
