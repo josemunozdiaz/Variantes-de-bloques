@@ -2,6 +2,8 @@
 
 Agrega puerta, trampilla, valla, portón, muro, escaleras y losa de **hielo compacto**, **nieve** y **pilar de calcita** (21 bloques). Vanilla 26.4 no trae ninguna de estas formas para estos tres bloques.
 
+Descarga: [Modrinth](https://modrinth.com/mod/variantes-de-bloques) · [GitHub Releases](https://github.com/josemunozdiaz/Variantes-de-bloques/releases)
+
 ## Comandos
 
 ```
