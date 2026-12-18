@@ -26,7 +26,7 @@
 1. Puerta: colocar solo la mitad inferior en un test la rompe; el test debe poner las dos mitades (`DoubleBlockHalf`) y esperar 1 solo ítem.
 2. Losa doble: debe soltar 2 ítems (`createSlabItemTable`); el test lo comprueba con `assertItemEntityCountIs`.
 3. `block.asItem()` debe devolver el ítem del mod; si no, falta `registerBlocks(Item.BY_BLOCK, item)`. El test lo afirma para los 21.
-4. Valla junto a muro: `FenceBlock` conecta con muros solo si el muro está en el tag `walls` y la valla en `fences`. Los tags se revisan en el JSON generado.
+4. Valla junto a muro: en vanilla no se conectan (`FenceBlock.connectsTo` no mira `walls`). Decisión del usuario (2026-12-18): se queda como en vanilla. Las vallas se conectan entre sí y con los portones.
 5. Nieve: se mina con pala (`mineable/shovel`), hielo y calcita con pico.
 
 ---
